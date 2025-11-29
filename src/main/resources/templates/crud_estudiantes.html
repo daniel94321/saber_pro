@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Estudiantes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+		
+		.navbar {
+		    background: var(--primary-gradient) !important;
+		    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+		    padding: 1rem 2rem;
+		}
+
+		.navbar-brand {
+		    font-size: 1.5rem;
+		    font-weight: 600;
+		    letter-spacing: 0.5px;
+		}
+		
+
+		.btn-nav {
+		    background: rgba(255,255,255,0.2);
+		    border: 2px solid white;
+		    color: white;
+		    padding: 0.5rem 1.2rem;
+		    border-radius: 25px;
+		    font-weight: 500;
+		    transition: all 0.3s ease;
+		}
+
+		.btn-nav:hover {
+		    background: white;
+		    color: #667eea;
+		    transform: translateY(-2px);
+		}
+		
+
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .page-header h2 {
+            color: #667eea;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stats-badge {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 15px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .search-box input {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #cbd5e0;
+            font-size: 1.2rem;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        .table {
+            margin: 0;
+        }
+
+        .table thead th {
+            background: var(--primary-gradient);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border: none;
+            padding: 1rem;
+            white-space: nowrap;
+        }
+
+        .table thead th a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .table thead th a:hover {
+            opacity: 0.8;
+        }
+
+        .table thead th a::after {
+            content: '\f0dc';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 0.75rem;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background: #f7fafc;
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-color: #e2e8f0;
+        }
+
+        /* Estilos actualizados para coincidir con informe detallado */
+        .badge-score {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .badge-level {
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: inline-block;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        /* Colores según el nivel de desempeño */
+        .nivel-1, .nivel-bajo { 
+            background: #f8d7da; 
+            color: #721c24; 
+        }
+        
+        .nivel-2, .nivel-medio-bajo { 
+            background: #fff3cd; 
+            color: #856404; 
+        }
+        
+        .nivel-3, .nivel-medio { 
+            background: #d1ecf1; 
+            color: #0c5460; 
+        }
+        
+        .nivel-4, .nivel-alto { 
+            background: #d4edda; 
+            color: #155724; 
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 1.5rem;
+            }
+
+            .page-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .table-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+	
+	<nav class="navbar navbar-expand-lg navbar-dark">
+	    <div class="container-fluid">
+	        <span class="navbar-brand">
+	            <i class="fas fa-chart-bar me-2"></i>Resultados Saber Pro
+	        </span>
+	        <div class="ms-auto d-flex gap-2">
+	            <a href="/coordinacion" class="btn-nav">
+	                <i class="fas fa-arrow-left me-1"></i>Volver
+	            </a>
+	            <a href="/logout" class="btn-nav">
+	                <i class="fas fa-sign-out-alt me-1"></i>Cerrar sesión
+	            </a>
+	        </div>
+	    </div>
+	</nav>
+	
+<div class="container mt-4 mb-5">
+
+    <div class="page-header">
+        <h2>
+            <i class="fas fa-users-cog"></i>
+            Administración de Estudiantes
+        </h2>
+        <div class="stats-badge">
+            <i class="fas fa-user-graduate"></i>
+            Total de estudiantes: <strong th:text="${total}">0</strong>
+        </div>
+    </div>
+
+    <div class="search-box position-relative">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="buscador" class="form-control" placeholder="🔍 Buscar estudiante por nombre, documento, correo...">
+    </div>
+
+    <div class="table-container">
+        <table class="table table-hover">
+            <thead>
+            <tr>
+                <th><a href="/coordinacion/crud-estudiantes?ordenar=id">No</a></th>
+                <th><a href="/coordinacion/crud-estudiantes?ordenar=numero_documento">Documento</a></th>
+                <th><a href="/coordinacion/crud-estudiantes?ordenar=primer_apellido">Nombre Completo</a></th>
+                <th><a href="/coordinacion/crud-estudiantes?ordenar=correo_electronico">Correo</a></th>
+                <th><a href="/coordinacion/crud-estudiantes?ordenar=numero_telefonico">Teléfono</a></th>
+                <th><a href="/coordinacion/crud-estudiantes?ordenar=puntaje">Puntaje</a></th>
+                <th><a href="/coordinacion/crud-estudiantes?ordenar=saber_pro_puntaje_nivel">Nivel</a></th>
+                <th><a href="/coordinacion/crud-estudiantes?ordenar=numero_registro">Registro</a></th>
+				<th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody id="tablaEstudiantes">
+            <tr th:each="e : ${estudiantes}">
+                <td><strong th:text="${e.id}"></strong></td>
+                <td th:text="${e.numero_documento}"></td>
+                <td th:text="${e.primer_nombre + ' ' + e.segundo_nombre + ' ' + e.primer_apellido + ' ' + e.segundo_apellido}"></td>
+                <td>
+                    <i class="fas fa-envelope text-primary me-1"></i>
+                    <span th:text="${e.correo_electronico}"></span>
+                </td>
+                <td>
+                    <i class="fas fa-phone text-success me-1"></i>
+                    <span th:text="${e.numero_telefonico}"></span>
+                </td>
+                <td>
+                    <span class="badge-score" th:text="${e.puntaje}"></span>
+                </td>
+                <td>
+                    <span class="badge-level" 
+                          th:classappend="${e.saber_pro_puntaje_nivel == 'Nivel 1' ? 'nivel-1' : 
+                                          e.saber_pro_puntaje_nivel == 'Nivel 2' ? 'nivel-2' : 
+                                          e.saber_pro_puntaje_nivel == 'Nivel 3' ? 'nivel-3' : 
+                                          e.saber_pro_puntaje_nivel == 'Nivel 4' ? 'nivel-4' : 'nivel-3'}"
+                          th:text="${e.saber_pro_puntaje_nivel}">
+                    </span>
+                </td>
+                <td th:text="${e.numero_registro}"></td>
+				
+				
+				<!-- NUEVA COLUMNA ACCIONES -->
+				    <td>
+				        <a th:href="@{'/coordinacion/editar/' + ${e.id}}" 
+				           class="btn btn-warning btn-sm">
+				            <i class="fas fa-edit"></i>
+				        </a>
+
+				        <a th:href="@{'/coordinacion/eliminar/' + ${e.id}}"
+				           onclick="return confirm('¿Estás seguro de eliminar este estudiante?')"
+				           class="btn btn-danger btn-sm">
+				            <i class="fas fa-trash"></i>
+				        </a>
+				    </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("buscador").addEventListener("keyup", function () {
+        let filtro = this.value.toLowerCase();
+        let filas = document.querySelectorAll("#tablaEstudiantes tr");
+
+        filas.forEach(fila => {
+            let texto = fila.innerText.toLowerCase();
+            fila.style.display = texto.includes(filtro) ? "" : "none";
+        });
+    });
+
+    // Asignar colores dinámicos a los badges de nivel
+    document.addEventListener('DOMContentLoaded', function() {
+        const nivelBadges = document.querySelectorAll('.badge-level');
+        
+        nivelBadges.forEach(badge => {
+            const texto = badge.textContent.trim().toLowerCase();
+            
+            // Remover clases existentes
+            badge.classList.remove('nivel-1', 'nivel-2', 'nivel-3', 'nivel-4');
+            
+            // Asignar clase según el texto
+            if (texto.includes('nivel 1') || texto.includes('bajo')) {
+                badge.classList.add('nivel-1');
+            } else if (texto.includes('nivel 2') || texto.includes('medio-bajo')) {
+                badge.classList.add('nivel-2');
+            } else if (texto.includes('nivel 3') || texto.includes('medio')) {
+                badge.classList.add('nivel-3');
+            } else if (texto.includes('nivel 4') || texto.includes('alto')) {
+                badge.classList.add('nivel-4');
+            } else {
+                // Por defecto, nivel medio
+                badge.classList.add('nivel-3');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: body">
+<section>
+<h2>Alumnos</h2>
+<a class="btn btn-primary mb-2" href="/students/new">Nuevo Alumno</a>
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>Nombre</th><th>Documento</th><th>Programa</th><th>Acciones</th></tr></thead>
+  <tbody>
+  <tr th:each="s : ${students}">
+    <td th:text="${s.id}">1</td>
+    <td th:text="${s.nombre}">Nombre</td>
+    <td th:text="${s.documento}">CC</td>
+    <td th:text="${s.programa}">Programa</td>
+    <td>
+      <a th:href="@{'/students/edit/' + ${s.id}}" class="btn btn-sm btn-warning">Editar</a>
+      <a th:href="@{'/students/delete/' + ${s.id}}" class="btn btn-sm btn-danger">Borrar</a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</section>
+</html>

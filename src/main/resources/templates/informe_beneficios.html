@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de Beneficios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --warning-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --info-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --danger-gradient: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+            --dark-gradient: linear-gradient(135deg, #373b44 0%, #4286f4 100%);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+		
+		.navbar {
+		    background: var(--primary-gradient) !important;
+		    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+		    padding: 1rem 2rem;
+		}
+
+		.navbar-brand {
+		    font-size: 1.5rem;
+		    font-weight: 600;
+		    letter-spacing: 0.5px;
+		}
+
+		.btn-nav {
+		    background: rgba(255,255,255,0.2);
+		    border: 2px solid white;
+		    color: white;
+		    padding: 0.5rem 1.2rem;
+		    border-radius: 25px;
+		    font-weight: 500;
+		    transition: all 0.3s ease;
+		}
+
+		.btn-nav:hover {
+		    background: white;
+		    color: #667eea;
+		    transform: translateY(-2px);
+		}
+		
+		.btn-logout {
+		    background: rgba(255,255,255,0.2);
+		    border: 2px solid white;
+		    color: white;
+		    padding: 0.5rem 1.5rem;
+		    border-radius: 25px;
+		    font-weight: 500;
+		    transition: all 0.3s ease;
+		}
+
+		.btn-logout:hover {
+		    background: white;
+		    color: #667eea;
+		    transform: translateY(-2px);
+		    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+		}
+
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .page-header h2 {
+            color: #667eea;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .page-header p {
+            color: #6c757d;
+            margin: 0.5rem 0 0 0;
+            font-size: 1.05rem;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .stat-card.card-total::before {
+            background: var(--primary-gradient);
+        }
+
+        .stat-card.card-alto::before {
+            background: var(--success-gradient);
+        }
+
+        .stat-card.card-medio::before {
+            background: var(--warning-gradient);
+        }
+
+        .stat-card.card-bajo::before {
+            background: var(--info-gradient);
+        }
+
+        .stat-card.card-ninguno::before {
+            background: var(--danger-gradient);
+        }
+
+        .stat-card.card-anulado::before {
+            background: var(--dark-gradient);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .card-total .stat-icon {
+            background: var(--primary-gradient);
+        }
+
+        .card-alto .stat-icon {
+            background: var(--success-gradient);
+        }
+
+        .card-medio .stat-icon {
+            background: var(--warning-gradient);
+        }
+
+        .card-bajo .stat-icon {
+            background: var(--info-gradient);
+        }
+
+        .card-ninguno .stat-icon {
+            background: var(--danger-gradient);
+        }
+
+        .card-anulado .stat-icon {
+            background: var(--dark-gradient);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0.5rem 0;
+        }
+
+        .stat-subtitle {
+            font-size: 0.85rem;
+            color: #a0aec0;
+            margin-top: 0.25rem;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        .table {
+            margin: 0;
+        }
+
+        .table thead th {
+            background: var(--primary-gradient);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border: none;
+            padding: 1rem;
+            white-space: nowrap;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background: #f7fafc;
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-color: #e2e8f0;
+        }
+
+        .badge-score {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .badge-beneficio {
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        /* Colores dinámicos según el beneficio */
+        .beneficio-default {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .beneficio-todos {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+            color: white !important;
+        }
+
+        .beneficio-alto {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+            color: white !important;
+        }
+
+        .beneficio-medio {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+            color: white !important;
+        }
+
+        .beneficio-basico {
+            background: linear-gradient(135deg, #a8a8a8 0%, #6c757d 100%) !important;
+            color: white !important;
+        }
+
+        .beneficio-ninguno {
+            background: #f8d7da !important;
+            color: #721c24 !important;
+        }
+
+        .beneficio-anulado {
+            background: #d6d8db !important;
+            color: #383d41 !important;
+        }
+
+        .search-export-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #cbd5e0;
+        }
+
+        .btn-export {
+            background: var(--success-gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-export:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(17, 153, 142, 0.3);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 1.5rem;
+            }
+
+            .page-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .search-export-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .btn-export {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media print {
+            .btn-back, .search-export-bar, .navbar {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .table-container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+	
+	<nav class="navbar navbar-expand-lg navbar-dark">
+	    <div class="container-fluid">
+	        <span class="navbar-brand">
+	            <i class="fas fa-chart-bar me-2"></i>Resultados Saber Pro
+	        </span>
+	        <div class="ms-auto d-flex gap-2">
+	            <a href="/coordinacion" class="btn-nav">
+	                <i class="fas fa-arrow-left me-1"></i>Volver
+	            </a>
+	            <a href="/logout" class="btn-nav">
+	                <i class="fas fa-sign-out-alt me-1"></i>Cerrar sesión
+	            </a>
+	        </div>
+	    </div>
+	</nav>
+
+<div class="container mt-4 mb-5">
+
+    <div class="page-header">
+        <h2>
+            <i class="fas fa-gift"></i>
+            Informe de Beneficios por Puntaje
+        </h2>
+        <p>Reporte detallado de beneficios otorgados según el desempeño académico</p>
+    </div>
+
+    <!-- Tarjetas de estadísticas -->
+    <div class="stats-cards">
+        <div class="stat-card card-total">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-value" th:text="${estudiantes.size()}">0</div>
+            <div class="stat-label">Total Estudiantes</div>
+        </div>
+
+        <div class="stat-card card-alto">
+            <div class="stat-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-value" id="altoCount">0</div>
+            <div class="stat-label">Todos los Beneficios</div>
+            <div class="stat-subtitle" id="altoRange">Puntaje: 200+</div>
+        </div>
+
+        <div class="stat-card card-medio">
+            <div class="stat-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-value" id="medioCount">0</div>
+            <div class="stat-label">Beneficio Alto</div>
+            <div class="stat-subtitle" id="medioRange">Puntaje: 150-199</div>
+        </div>
+
+        <div class="stat-card card-bajo">
+            <div class="stat-icon">
+                <i class="fas fa-medal"></i>
+            </div>
+            <div class="stat-value" id="bajoCount">0</div>
+            <div class="stat-label">Beneficio Medio</div>
+            <div class="stat-subtitle" id="bajoRange">Puntaje: 100-149</div>
+        </div>
+
+        <div class="stat-card card-ninguno">
+            <div class="stat-icon">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="stat-value" id="ningunoCount">0</div>
+            <div class="stat-label">Sin Beneficio</div>
+            <div class="stat-subtitle" id="ningunoRange">Puntaje: 0-99</div>
+        </div>
+
+        <div class="stat-card card-anulado">
+            <div class="stat-icon">
+                <i class="fas fa-ban"></i>
+            </div>
+            <div class="stat-value" id="anuladoCount">0</div>
+            <div class="stat-label">No Se Gradúa</div>
+            <div class="stat-subtitle" id="anuladoRange">Anulado o no presentó</div>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <div class="search-export-bar">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre, documento o beneficio...">
+            </div>
+            <button class="btn-export" onclick="window.print()">
+                <i class="fas fa-file-pdf"></i>
+                Exportar PDF
+            </button>
+        </div>
+
+        <table class="table table-hover" id="beneficiosTable">
+            <thead>
+            <tr>
+                <th><i class="fas fa-hashtag me-2"></i>No</th>
+                <th><i class="fas fa-id-card me-2"></i>Documento</th>
+                <th><i class="fas fa-user me-2"></i>Nombre Completo</th>
+                <th><i class="fas fa-chart-line me-2"></i>Puntaje</th>
+                <th><i class="fas fa-gift me-2"></i>Beneficio</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="e : ${estudiantes}">
+                <td><strong th:text="${e.id}"></strong></td>
+                <td th:text="${e.numero_documento}"></td>
+                <td th:text="${e.primer_nombre + ' ' + e.segundo_nombre + ' ' + e.primer_apellido + ' ' + e.segundo_apellido}"></td>
+                <td>
+                    <span class="badge-score" th:text="${e.puntaje}"></span>
+                </td>
+                <td>
+                    <span class="badge-beneficio beneficio-default" 
+                          th:attr="data-beneficio=${e.beneficio}"
+                          th:text="${e.beneficio}">
+                    </span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    // Búsqueda en tiempo real
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        const filter = this.value.toLowerCase();
+        const rows = document.querySelectorAll('#beneficiosTable tbody tr');
+        
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(filter) ? '' : 'none';
+        });
+    });
+
+    // Aplicar colores dinámicos y calcular estadísticas
+    window.addEventListener('DOMContentLoaded', function() {
+        const badges = document.querySelectorAll('.badge-beneficio');
+        let todosCount = 0;
+        let altoCount = 0;
+        let medioCount = 0;
+        let bajoCount = 0;
+        let ningunoCount = 0;
+        let anuladoCount = 0;
+
+        badges.forEach(badge => {
+            const textoOriginal = badge.textContent.trim();
+            const texto = textoOriginal.toLowerCase();
+            
+            // Remover clase default
+            badge.classList.remove('beneficio-default');
+            
+            console.log('Procesando beneficio:', textoOriginal, '(lowercase:', texto + ')'); // Debug
+            
+            // Verificar y asignar clase según el texto
+            if (texto.includes('anulado') || texto.includes('no presentó') || texto.includes('no presento') || texto.includes('no presenta') || texto.includes('no se gradua') || texto.includes('no se graduó') || texto.includes('no puede graduarse')) {
+                badge.classList.add('beneficio-anulado');
+                badge.innerHTML = '<i class="fas fa-ban"></i> ' + textoOriginal;
+                anuladoCount++;
+                console.log('✓ Asignado: beneficio-anulado');
+            }
+            else if (texto.includes('100%') || texto.includes('todos')) {
+                badge.classList.add('beneficio-todos');
+                badge.innerHTML = '<i class="fas fa-crown"></i> ' + textoOriginal;
+                todosCount++;
+                console.log('✓ Asignado: beneficio-todos');
+            } 
+            else if (texto.includes('50%') || (texto.includes('nota') && texto.includes('4.7'))) {
+                badge.classList.add('beneficio-alto');
+                badge.innerHTML = '<i class="fas fa-trophy"></i> ' + textoOriginal;
+                altoCount++;
+                console.log('✓ Asignado: beneficio-alto');
+            } 
+            else if (texto.includes('nota') && texto.includes('4.5')) {
+                badge.classList.add('beneficio-medio');
+                badge.innerHTML = '<i class="fas fa-star"></i> ' + textoOriginal;
+                medioCount++;
+                console.log('✓ Asignado: beneficio-medio');
+            } 
+            else if (texto.includes('nota') && texto.includes('4.0')) {
+                badge.classList.add('beneficio-basico');
+                badge.innerHTML = '<i class="fas fa-medal"></i> ' + textoOriginal;
+                bajoCount++;
+                console.log('✓ Asignado: beneficio-basico');
+            } 
+            else if (texto.includes('ninguno') || texto.includes('sin beneficio')) {
+                badge.classList.add('beneficio-ninguno');
+                badge.innerHTML = '<i class="fas fa-times"></i> ' + textoOriginal;
+                ningunoCount++;
+                console.log('✓ Asignado: beneficio-ninguno');
+            }
+            else {
+                // Si no coincide con ningún patrón, usar color por defecto
+                badge.classList.add('beneficio-basico');
+                console.log('⚠ No coincide, usando default');
+            }
+        });
+
+        // Actualizar contadores en las tarjetas
+        document.getElementById('altoCount').innerText = todosCount;
+        document.getElementById('medioCount').innerText = altoCount;
+        document.getElementById('bajoCount').innerText = medioCount;
+        document.getElementById('ningunoCount').innerText = ningunoCount;
+        document.getElementById('anuladoCount').innerText = anuladoCount;
+        
+        // Log para debug
+        console.log('Estadísticas finales:', {
+            todos: todosCount,
+            alto: altoCount,
+            medio: medioCount,
+            bajo: bajoCount,
+            ninguno: ningunoCount,
+            anulado: anuladoCount,
+            total: badges.length
+        });
+    });
+</script>
+
+</body>
+</html>

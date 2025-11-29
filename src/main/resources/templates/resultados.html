@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados Saber Pro</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --info-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: var(--success-gradient) !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-nav {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .student-header {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .student-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--info-gradient);
+        }
+
+        .student-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--info-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .student-header h3 {
+            color: #2d3748;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .student-header small {
+            color: #718096;
+            font-size: 1rem;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .info-card.card-general::before {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+
+        .info-card.card-competencias::before {
+            background: var(--success-gradient);
+        }
+
+        .card-header-custom {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .card-header-custom h5 {
+            margin: 0;
+            color: #2d3748;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .header-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .card-general .header-icon {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+
+        .card-competencias .header-icon {
+            background: var(--success-gradient);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 4px solid #4facfe;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-value {
+            font-weight: 700;
+            color: #2d3748;
+            font-size: 1.1rem;
+        }
+
+        .badge-puntaje {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .badge-nivel {
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-block;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* Colores según el nivel de desempeño */
+        .nivel-1, .nivel-bajo { 
+            background: #f8d7da; 
+            color: #721c24; 
+        }
+        
+        .nivel-2, .nivel-medio-bajo { 
+            background: #fff3cd; 
+            color: #856404; 
+        }
+        
+        .nivel-3, .nivel-medio { 
+            background: #d1ecf1; 
+            color: #0c5460; 
+        }
+        
+        .nivel-4, .nivel-alto { 
+            background: #d4edda; 
+            color: #155724; 
+        }
+
+        /* Colores para beneficios - MISMA PALETA QUE INFORME_DETALLADO */
+        .badge-beneficio {
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .beneficio-default {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .beneficio-todos {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+            color: white !important;
+        }
+
+        .beneficio-alto {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+            color: white !important;
+        }
+
+        .beneficio-medio {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+            color: white !important;
+        }
+
+        .beneficio-basico {
+            background: linear-gradient(135deg, #a8a8a8 0%, #6c757d 100%) !important;
+            color: white !important;
+        }
+
+        .beneficio-ninguno {
+            background: #f8d7da !important;
+            color: #721c24 !important;
+        }
+
+        .competencia-card {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .competencia-card:hover {
+            border-color: #11998e;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(17, 153, 142, 0.2);
+        }
+
+        .competencia-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .competencia-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--success-gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .competencia-title {
+            flex: 1;
+            font-weight: 700;
+            color: #2d3748;
+            font-size: 1.1rem;
+        }
+
+        .competencia-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .competencia-metric {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: #718096;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .student-header {
+                padding: 1.5rem;
+            }
+
+            .info-card {
+                padding: 1.5rem;
+            }
+
+            .competencia-details {
+                grid-template-columns: 1fr;
+            }
+
+            .info-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <span class="navbar-brand">
+            <i class="fas fa-chart-bar me-2"></i>Resultados Saber Pro
+        </span>
+        <div class="ms-auto d-flex gap-2">
+            <a href="/estudiante" class="btn-nav">
+                <i class="fas fa-arrow-left me-1"></i>Volver
+            </a>
+            <a href="/logout" class="btn-nav">
+                <i class="fas fa-sign-out-alt me-1"></i>Cerrar sesión
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4 mb-5">
+
+    <div class="student-header">
+        <div class="student-avatar">
+            <i class="fas fa-user-graduate"></i>
+        </div>
+        <h3 th:text="${nombre_completo}">Nombre del Estudiante</h3>
+        <small><i class="fas fa-id-card me-1"></i><span th:text="'Documento: ' + ${documento}"></span></small>
+    </div>
+
+    <!-- Información General -->
+    <div class="info-card card-general">
+        <div class="card-header-custom">
+            <div class="header-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <h5>Información General</h5>
+        </div>
+
+        <div class="info-item">
+            <div class="info-label">
+                <i class="fas fa-hashtag"></i>
+                Número de registro:
+            </div>
+            <div class="info-value">
+                <span th:text="${numero_registro}">---</span>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-label">
+                <i class="fas fa-star"></i>
+                Puntaje Global:
+            </div>
+            <div class="info-value">
+                <span class="badge-puntaje" th:text="${puntaje}">---</span>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-label">
+                <i class="fas fa-chart-line"></i>
+                Nivel Global:
+            </div>
+            <div class="info-value">
+                <span class="badge-nivel" th:text="${saber_pro_puntaje_nivel}">---</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Competencias -->
+    <div class="info-card card-competencias">
+        <div class="card-header-custom">
+            <div class="header-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h5>Competencias Evaluadas</h5>
+        </div>
+
+        <div class="row">
+            <!-- Comunicación Escrita -->
+            <div class="col-lg-6">
+                <div class="competencia-card">
+                    <div class="competencia-header">
+                        <div class="competencia-icon">
+                            <i class="fas fa-pen"></i>
+                        </div>
+                        <div class="competencia-title">Comunicación Escrita</div>
+                    </div>
+                    <div class="competencia-details">
+                        <div class="competencia-metric">
+                            <span class="metric-label">Puntaje</span>
+                            <span class="metric-value" th:text="${comunicacion_escrita}">---</span>
+                        </div>
+                        <div class="competencia-metric">
+                            <span class="metric-label">Nivel</span>
+                            <span class="badge-nivel" th:text="${comunicacion_escrita_nivel}">---</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Razonamiento Cuantitativo -->
+            <div class="col-lg-6">
+                <div class="competencia-card">
+                    <div class="competencia-header">
+                        <div class="competencia-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="competencia-title">Razonamiento Cuantitativo</div>
+                    </div>
+                    <div class="competencia-details">
+                        <div class="competencia-metric">
+                            <span class="metric-label">Puntaje</span>
+                            <span class="metric-value" th:text="${razonamiento_cuantitativo}">---</span>
+                        </div>
+                        <div class="competencia-metric">
+                            <span class="metric-label">Nivel</span>
+                            <span class="badge-nivel" th:text="${razonamiento_cuantitativo_nivel}">---</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lectura Crítica -->
+            <div class="col-lg-6">
+                <div class="competencia-card">
+                    <div class="competencia-header">
+                        <div class="competencia-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="competencia-title">Lectura Crítica</div>
+                    </div>
+                    <div class="competencia-details">
+                        <div class="competencia-metric">
+                            <span class="metric-label">Puntaje</span>
+                            <span class="metric-value" th:text="${lectura_critica}">---</span>
+                        </div>
+                        <div class="competencia-metric">
+                            <span class="metric-label">Nivel</span>
+                            <span class="badge-nivel" th:text="${lectura_critica_nivel}">---</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Competencias Ciudadanas -->
+            <div class="col-lg-6">
+                <div class="competencia-card">
+                    <div class="competencia-header">
+                        <div class="competencia-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="competencia-title">Competencias Ciudadanas</div>
+                    </div>
+                    <div class="competencia-details">
+                        <div class="competencia-metric">
+                            <span class="metric-label">Puntaje</span>
+                            <span class="metric-value" th:text="${competencias_ciudadanas}">---</span>
+                        </div>
+                        <div class="competencia-metric">
+                            <span class="metric-label">Nivel</span>
+                            <span class="badge-nivel" th:text="${competencias_ciudadanas_nivel}">---</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inglés -->
+            <div class="col-lg-6">
+                <div class="competencia-card">
+                    <div class="competencia-header">
+                        <div class="competencia-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="competencia-title">Inglés</div>
+                    </div>
+                    <div class="competencia-details">
+                        <div class="competencia-metric">
+                            <span class="metric-label">Puntaje</span>
+                            <span class="metric-value" th:text="${ingles}">---</span>
+                        </div>
+                        <div class="competencia-metric">
+                            <span class="metric-label">Nivel</span>
+                            <span class="badge-nivel" th:text="${ingles_nivel}">---</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulación Proyectos -->
+            <div class="col-lg-6">
+                <div class="competencia-card">
+                    <div class="competencia-header">
+                        <div class="competencia-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="competencia-title">Formulación de Proyectos</div>
+                    </div>
+                    <div class="competencia-details">
+                        <div class="competencia-metric">
+                            <span class="metric-label">Puntaje</span>
+                            <span class="metric-value" th:text="${formulacion_proyectos_ingenieria}">---</span>
+                        </div>
+                        <div class="competencia-metric">
+                            <span class="metric-label">Nivel</span>
+                            <span class="badge-nivel" th:text="${formulacion_proyectos_ingenieria_nivel}">---</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pensamiento Científico -->
+            <div class="col-lg-6">
+                <div class="competencia-card">
+                    <div class="competencia-header">
+                        <div class="competencia-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="competencia-title">Pensamiento Científico</div>
+                    </div>
+                    <div class="competencia-details">
+                        <div class="competencia-metric">
+                            <span class="metric-label">Puntaje</span>
+                            <span class="metric-value" th:text="${pensamiento_cientifico_matematicas_estadistica}">---</span>
+                        </div>
+                        <div class="competencia-metric">
+                            <span class="metric-label">Nivel</span>
+                            <span class="badge-nivel" th:text="${pensamiento_cientifico_matematicas_estadistica_nivel}">---</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diseño de Software -->
+            <div class="col-lg-6">
+                <div class="competencia-card">
+                    <div class="competencia-header">
+                        <div class="competencia-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="competencia-title">Diseño de Software</div>
+                    </div>
+                    <div class="competencia-details">
+                        <div class="competencia-metric">
+                            <span class="metric-label">Puntaje</span>
+                            <span class="metric-value" th:text="${diseno_software}">---</span>
+                        </div>
+                        <div class="competencia-metric">
+                            <span class="metric-label">Nivel</span>
+                            <span class="badge-nivel" th:text="${diseno_software_nivel}">---</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nivel Inglés Final -->
+            <div class="col-lg-6">
+                <div class="competencia-card">
+                    <div class="competencia-header">
+                        <div class="competencia-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="competencia-title">Nivel de Inglés Final</div>
+                    </div>
+                    <div class="competencia-details">
+                        <div class="competencia-metric" style="grid-column: 1 / -1;">
+                            <span class="metric-label">Clasificación</span>
+                            <span class="badge-nivel" th:text="${nivel_ingles}">---</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- Beneficio por puntaje -->
+			<div class="col-lg-6">
+			    <div class="competencia-card">
+			        <div class="competencia-header">
+			            <div class="competencia-icon">
+			                <i class="fas fa-gift"></i>
+			            </div>
+			            <div class="competencia-title">Beneficio Obtenido</div>
+			        </div>
+
+			        <div class="competencia-details">
+			            <div class="competencia-metric" style="grid-column: 1 / -1;">
+			                <span class="metric-label">Beneficio según puntaje global</span>
+			                <span class="badge-beneficio beneficio-default" th:text="${beneficio}">---</span>
+			            </div>
+			        </div>
+			    </div>
+			</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Aplicar colores dinámicos a niveles y beneficios
+    document.addEventListener('DOMContentLoaded', function() {
+        // Procesar badges de nivel (COMPETENCIAS)
+        const nivelBadges = document.querySelectorAll('.badge-nivel:not(.badge-beneficio)');
+        
+        nivelBadges.forEach(badge => {
+            const texto = badge.textContent.trim().toLowerCase();
+            
+            // Remover clases existentes
+            badge.classList.remove('nivel-1', 'nivel-2', 'nivel-3', 'nivel-4');
+            
+            // Asignar clase según el texto
+            if (texto.includes('nivel 1') || texto.includes('bajo')) {
+                badge.classList.add('nivel-1');
+            } else if (texto.includes('nivel 2') || texto.includes('medio-bajo')) {
+                badge.classList.add('nivel-2');
+            } else if (texto.includes('nivel 3') || texto.includes('medio')) {
+                badge.classList.add('nivel-3');
+            } else if (texto.includes('nivel 4') || texto.includes('alto')) {
+                badge.classList.add('nivel-4');
+            } else {
+                // Por defecto, nivel medio
+                badge.classList.add('nivel-3');
+            }
+        });
+
+        // Procesar badge de BENEFICIO - MISMA LÓGICA QUE INFORME_DETALLADO
+        const beneficioBadges = document.querySelectorAll('.badge-beneficio');
+        
+        beneficioBadges.forEach(badge => {
+            const texto = badge.textContent.trim().toLowerCase();
+            
+            // Remover clase default
+            badge.classList.remove('beneficio-default');
+            
+            console.log('Procesando beneficio:', texto); // Debug
+            
+            // Verificar y asignar clase según el texto (MISMA LÓGICA QUE INFORME)
+            if (texto.includes('100%') || texto.includes('todos')) {
+                badge.classList.add('beneficio-todos');
+                badge.innerHTML = '<i class="fas fa-crown"></i> ' + badge.textContent.trim();
+                console.log('✓ Asignado: beneficio-todos');
+            } 
+            else if (texto.includes('50%') || (texto.includes('nota') && texto.includes('4.7'))) {
+                badge.classList.add('beneficio-alto');
+                badge.innerHTML = '<i class="fas fa-trophy"></i> ' + badge.textContent.trim();
+                console.log('✓ Asignado: beneficio-alto');
+            } 
+            else if (texto.includes('nota') && texto.includes('4.5')) {
+                badge.classList.add('beneficio-medio');
+                badge.innerHTML = '<i class="fas fa-star"></i> ' + badge.textContent.trim();
+                console.log('✓ Asignado: beneficio-medio');
+            } 
+            else if (texto.includes('nota') && texto.includes('4.0')) {
+                badge.classList.add('beneficio-basico');
+                badge.innerHTML = '<i class="fas fa-medal"></i> ' + badge.textContent.trim();
+                console.log('✓ Asignado: beneficio-basico');
+            } 
+            else if (texto.includes('ninguno') || texto.includes('sin')) {
+                badge.classList.add('beneficio-ninguno');
+                badge.innerHTML = '<i class="fas fa-times"></i> ' + badge.textContent.trim();
+                console.log('✓ Asignado: beneficio-ninguno');
+            }
+            else {
+                // Si no coincide con ningún patrón, usar color básico
+                badge.classList.add('beneficio-basico');
+                console.log('⚠ No coincide, usando básico');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

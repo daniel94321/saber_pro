@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: body">
+<section>
+<h2 th:text="${examResult.id} == null ? 'Nuevo Resultado' : 'Editar Resultado'">Formulario</h2>
+<form th:action="@{/results/save}" th:object="${examResult}" method="post">
+  <input type="hidden" th:field="*{id}"/>
+  <div class="mb-3">
+    <label class="form-label">Alumno</label>
+    <select th:field="*{student.id}" class="form-select">
+      <option th:each="s : ${students}" th:value="${s.id}" th:text="${s.nombre}">Alumno</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Tipo</label>
+    <input class="form-control" th:field="*{tipo}" placeholder="Saber Pro"/>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Puntaje</label>
+    <input class="form-control" th:field="*{puntaje}" type="number" min="0" max="300"/>
+  </div>
+  <button class="btn btn-primary">Guardar</button>
+  <a class="btn btn-secondary" href="/results">Cancelar</a>
+</form>
+</section>
+</html>

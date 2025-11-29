@@ -1,0 +1,14 @@
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\config\CustomUserDetailsService.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\config\SecurityConfig.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\config\StudentUserDetails.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\controller\api\CoordinacionController.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\controller\api\EstudianteController.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\controller\api\LoginController.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\controller\api\StudentRestController.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\model\ExamResult.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\model\Student.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\repository\ExamResultRepository.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\repository\StudentRepository.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\SaberproApplication.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\service\ExamResultService.java
+C:\sprinttools\workspace\completo\src\main\java\com\example\saberpro\service\StudentService.java

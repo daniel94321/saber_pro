@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: body">
+<section>
+<h2 th:text="${student.id} == null ? 'Nuevo Alumno' : 'Editar Alumno'">Formulario</h2>
+<form th:action="@{/students/save}" th:object="${student}" method="post">
+  <input type="hidden" th:field="*{id}"/>
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input class="form-control" th:field="*{nombre}" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Documento</label>
+    <input class="form-control" th:field="*{documento}" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Programa</label>
+    <input class="form-control" th:field="*{programa}" />
+  </div>
+  <button class="btn btn-primary">Guardar</button>
+  <a class="btn btn-secondary" href="/students">Cancelar</a>
+</form>
+</section>
+</html>

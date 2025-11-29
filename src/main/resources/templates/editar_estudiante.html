@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Estudiante</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --secondary-gradient: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: var(--primary-gradient) !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: white !important;
+        }
+
+        .btn-nav {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-nav:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .page-header h3 {
+            color: #667eea;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .page-header p {
+            color: #6c757d;
+            margin: 0.5rem 0 0 0;
+            font-size: 1.05rem;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: #2d3748;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--primary-gradient);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-label i {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        .form-control:disabled {
+            background: #f7fafc;
+            cursor: not-allowed;
+        }
+
+        .btn-action-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .btn-save {
+            background: var(--success-gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(17, 153, 142, 0.3);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: var(--secondary-gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .btn-cancel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
+            color: white;
+        }
+
+        .info-badge {
+            background: #e6f7ff;
+            border: 1px solid #91d5ff;
+            color: #0050b3;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-badge i {
+            font-size: 1.5rem;
+            color: #1890ff;
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 1.5rem;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .btn-action-group {
+                flex-direction: column;
+            }
+
+            .navbar {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+	
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand">
+                <i class="fas fa-graduation-cap me-2"></i>Sistema de Gestión
+            </span>
+            <div class="ms-auto d-flex gap-2">
+                <a href="/coordinacion" class="btn-nav">
+                    <i class="fas fa-arrow-left me-1"></i>Volver
+                </a>
+                <a href="/logout" class="btn-nav">
+                    <i class="fas fa-sign-out-alt me-1"></i>Cerrar sesión
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-5">
+
+        <div class="page-header">
+            <h3>
+                <i class="fas fa-user-edit"></i>
+                Editar Información del Estudiante
+            </h3>
+            <p>Modifica los datos del estudiante seleccionado</p>
+        </div>
+
+        <div class="info-badge">
+            <i class="fas fa-info-circle"></i>
+            <div>
+                <strong>Nota:</strong> Asegúrate de verificar los datos antes de guardar los cambios. Los campos marcados son obligatorios.
+            </div>
+        </div>
+
+        <div class="form-card">
+            <form th:action="@{'/coordinacion/editar/' + ${estudiante.id}}" method="post">
+
+                <!-- Sección: Información Personal -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        Información Personal
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-id-card"></i>
+                                Número de Documento
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="numero_documento"
+                                   th:value="${estudiante.numero_documento}"
+                                   placeholder="Ej: 1234567890"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i>
+                                Correo Electrónico
+                            </label>
+                            <input type="email" 
+                                   class="form-control" 
+                                   name="correo_electronico"
+                                   th:value="${estudiante.correo_electronico}"
+                                   placeholder="correo@ejemplo.com"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-user"></i>
+                                Primer Nombre
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="primer_nombre"
+                                   th:value="${estudiante.primer_nombre}"
+                                   placeholder="Ej: Juan"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-user"></i>
+                                Segundo Nombre
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="segundo_nombre"
+                                   th:value="${estudiante.segundo_nombre}"
+                                   placeholder="Ej: Carlos (opcional)">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-user"></i>
+                                Primer Apellido
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="primer_apellido"
+                                   th:value="${estudiante.primer_apellido}"
+                                   placeholder="Ej: Pérez"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-user"></i>
+                                Segundo Apellido
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="segundo_apellido"
+                                   th:value="${estudiante.segundo_apellido}"
+                                   placeholder="Ej: García">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-phone"></i>
+                                Número Telefónico
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="numero_telefonico"
+                                   th:value="${estudiante.numero_telefonico}"
+                                   placeholder="Ej: 3001234567">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Información Académica -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        Información Académica - Saber Pro
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-star"></i>
+                                Puntaje Global
+                            </label>
+                            <input type="number" 
+                                   class="form-control" 
+                                   name="puntaje"
+                                   th:value="${estudiante.puntaje}"
+                                   placeholder="Ej: 180"
+                                   min="0"
+                                   max="300">
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-chart-line"></i>
+                                Nivel de Desempeño
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="saber_pro_puntaje_nivel"
+                                   th:value="${estudiante.saber_pro_puntaje_nivel}"
+                                   placeholder="Ej: Nivel 4">
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-hashtag"></i>
+                                Número de Registro
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="numero_registro"
+                                   th:value="${estudiante.numero_registro}"
+                                   placeholder="Ej: 2024-001">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="btn-action-group">
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-save"></i>
+                        Guardar Cambios
+                    </button>
+
+                    <a href="/coordinacion/actualizar-datos" class="btn-cancel">
+                        <i class="fas fa-times"></i>
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
